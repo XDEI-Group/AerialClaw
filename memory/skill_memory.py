@@ -135,8 +135,8 @@ class SkillMemory:
                 "last_updated": float
             }
         """
-        if robot_id and robot_id in self._robot_stats:
-            stats = self._robot_stats[robot_id].get(skill_name)
+        if robot_id:
+            stats = self._robot_stats.get(robot_id, {}).get(skill_name)
         else:
             stats = self._global_stats.get(skill_name)
 
